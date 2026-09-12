@@ -1,0 +1,37 @@
+[general]
+import = [
+  "/usr/lib/node_modules/alacritty-themes/themes/Alabaster.dark.toml"
+]
+
+[window]
+opacity = 0.6
+dynamic_title = true
+
+[window.padding]
+x = 0
+y = 0
+
+[font]
+size = 12
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[scrolling]
+history = 1000
+
+[[keyboard.bindings]]
+key = "N"
+mods = "Control|Shift"
+action = "SpawnNewInstance"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Shift"
+action = "Paste"
