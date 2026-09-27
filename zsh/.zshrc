@@ -1,4 +1,4 @@
-# Created by newuser for 5.9.2
+# This file tracks manifestxw's .zshrc
 
 ### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
@@ -14,7 +14,6 @@ autoload -Uz _zinit
 (( ${+_comps} )) && _comps[zinit]=_zinit
 
 # Load a few important annexes, without Turbo
-# (this is currently required for annexes)
 zinit light-mode for \
     zdharma-continuum/zinit-annex-as-monitor \
     zdharma-continuum/zinit-annex-bin-gem-node \
@@ -22,6 +21,15 @@ zinit light-mode for \
     zdharma-continuum/zinit-annex-rust
 
 ### End of Zinit's installer chunk
+
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+export PATH=~/.npm-global/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
+export PATH=/home/manifestx/.opencode/bin:$PATH
+export EDITOR=nvim
+export VISUAL=nvim
 
 # --- Prompt ---
 zinit ice as"command" from"gh-r" atclone"./starship init zsh > init.zsh" atpull"%atclone" src"init.zsh"
@@ -36,29 +44,30 @@ zinit wait lucid for \
     atload"!_zsh_autosuggest_start" \
         zsh-users/zsh-autosuggestions
 
-# --- fzf, zoxide ---
+# fzf, zoxide
 eval "$(fzf --zsh)"
+source /usr/share/fzf/key-bindings.zsh
+source /usr/share/fzf/completion.zsh
 eval "$(zoxide init zsh)"
 
+alias ltspice='wine ~/.wine/drive_c/users/manifestx/AppData/Local/Programs/ADI/LTspice/LTspice.exe'
+alias open='xdg-open'
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -la --icons --group-directories-first'
 alias cat='bat --paging=never'
 alias find='fd'
-alias grep='rg'
 alias cd='z'
-alias vim='nvim'
-alias vi='nvim'
 
-# --- History ---
+# History
 HISTSIZE=10000
 SAVEHIST=10000
 HISTFILE=~/.zsh_history
 setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
 
-# --- Keybinds ---
+# Keybinds
 bindkey -e
 
-# --- Completion styling ---
+# Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' menu select

@@ -1,0 +1,15 @@
+syntax on
+filetype plugin indent on
+
+source /home/manifestx/.vim/autoload/stdheader.vim
+vnoremap <C-S-x> "+y
+
+call plug#begin('~/.vim/plugged')
+
+Plug 'tpope/vim-commentary'   " Toggle comments with `gcc`
+Plug 'tpope/vim-surround'     " Work with quotes and brackets
+Plug 'preservim/nerdtree'     " File tree explorer
+
+call plug#end()
+
+nnoremap <C-n> :NERDTreeToggle<CR>
