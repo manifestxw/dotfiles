@@ -57,6 +57,7 @@ alias ll='eza -la --icons --group-directories-first'
 alias cat='bat --paging=never'
 alias find='fd'
 alias cd='z'
+alias cr='cc -Wall -Wextra -Werror'
 
 # History
 HISTSIZE=10000
