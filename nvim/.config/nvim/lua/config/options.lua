@@ -15,5 +15,6 @@ vim.opt.signcolumn = "yes"
 vim.opt.wrap = false
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.undofile = true
 vim.opt.splitright = true
 vim.opt.splitbelow = true
