@@ -13,15 +13,7 @@ source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
 autoload -Uz _zinit
 (( ${+_comps} )) && _comps[zinit]=_zinit
 
-# Load a few important annexes, without Turbo
-zinit light-mode for \
-    zdharma-continuum/zinit-annex-as-monitor \
-    zdharma-continuum/zinit-annex-bin-gem-node \
-    zdharma-continuum/zinit-annex-patch-dl \
-    zdharma-continuum/zinit-annex-rust
-
 ### End of Zinit's installer chunk
-
 export ANDROID_HOME=$HOME/Android/Sdk
 export PATH=$PATH:$ANDROID_HOME/emulator
 export PATH=$PATH:$ANDROID_HOME/platform-tools
@@ -46,17 +38,13 @@ zinit wait lucid for \
 
 # fzf, zoxide
 eval "$(fzf --zsh)"
-source /usr/share/fzf/key-bindings.zsh
-source /usr/share/fzf/completion.zsh
-eval "$(zoxide init zsh)"
+zinit wait lucid atload'eval "$(zoxide init zsh --cmd cd)"' for zdharma-continuum/null
 
 alias ltspice='wine ~/.wine/drive_c/users/manifestx/AppData/Local/Programs/ADI/LTspice/LTspice.exe'
 alias open='xdg-open'
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -la --icons --group-directories-first'
 alias cat='bat --paging=never'
-alias find='fd'
-alias cd='z'
 alias cr='cc -Wall -Wextra -Werror'
 
 # History
