@@ -20,6 +20,7 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=~/.npm-global/bin:$PATH
 export PATH="$HOME/.local/bin:$PATH"
 export PATH=/home/manifestx/.opencode/bin:$PATH
+export PATH="$HOME/.cargo/bin:$PATH"
 export EDITOR=nvim
 export VISUAL=nvim
 
@@ -40,6 +41,7 @@ zinit wait lucid for \
 eval "$(fzf --zsh)"
 zinit wait lucid atload'eval "$(zoxide init zsh --cmd cd)"' for zdharma-continuum/null
 
+# aliases
 alias ltspice='wine ~/.wine/drive_c/users/manifestx/AppData/Local/Programs/ADI/LTspice/LTspice.exe'
 alias open='xdg-open'
 alias ls='eza --icons --group-directories-first'
@@ -48,14 +50,19 @@ alias cat='bat --paging=never'
 alias cr='cc -Wall -Wextra -Werror'
 
 # History
+HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
-HISTFILE=~/.zsh_history
 setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
 
 # Keybinds
 bindkey -e
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[3~' delete-char
+bindkey '^H' backward-kill-word
+bindkey '^[[3;5~' kill-word
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'

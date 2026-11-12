@@ -4,22 +4,22 @@ import = [
 ]
 
 [window]
-opacity = 0.6
+opacity = 0.2
 dynamic_title = true
 
 [window.padding]
-x = 0
-y = 0
+x = 2
+y = 4
 
 [font]
-size = 12
+size = 12.5
 
 [font.normal]
 family = "JetBrainsMono Nerd Font"
 style = "Regular"
 
 [scrolling]
-history = 1000
+history = 5000
 
 [[keyboard.bindings]]
 key = "N"
