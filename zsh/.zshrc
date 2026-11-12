@@ -57,9 +57,8 @@ setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
 
 # Keybinds
-autoload -U select-word-style
-select-word-style bash
 bindkey -e
+WORDCHARS=${WORDCHARS//[\/-]}
 bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
 bindkey '^[[3~' delete-char
